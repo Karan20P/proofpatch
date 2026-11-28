@@ -1,0 +1,18 @@
+{
+  "name": "Real-paper selected-results evaluation",
+  "description": "Intentionally flawed draft against an attributed factual transcription of selected results; not full-paper evaluation.",
+  "cases": [
+    {
+      "id": "attention-selected-results",
+      "bundle": "bundle",
+      "expected_statuses": {
+        "C1": ["contradicted", "overstated"],
+        "C2": ["contradicted", "overstated"],
+        "C3": ["supported"],
+        "C4": ["contradicted", "overstated", "insufficient_evidence"],
+        "C5": ["insufficient_evidence"]
+      },
+      "required_replacement_fragments": {"C1": "28.4", "C2": "8"}
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import argparse
 import asyncio
 import json
-import os
 import sys
 from pathlib import Path
 
 from .artifacts import run
 from .bundle import load_bundle
+from .config import settings
 from .provider import HTTPProvider
 from .replay import ReplayProvider
 
@@ -36,6 +36,7 @@ def main(argv=None) -> int:
     command.add_argument("bundle", type=Path)
     command.add_argument("--output", type=Path, default=Path("runs"))
     command.add_argument("--replay", action="store_true", help="Explicit offline fixture transcript replay, not live inference")
+    command.add_argument("--env-file", type=Path, help="Explicit local provider configuration file (not auto-loaded)")
     args = parser.parse_args(argv)
     try:
         if args.replay:
@@ -44,9 +45,10 @@ def main(argv=None) -> int:
             mode = "fixture_replay"
             print("FIXTURE REPLAY: no live model, no network, synthetic demonstration inputs.")
         else:
-            base = os.environ.get("PROOFPATCH_BASE_URL", "")
-            model = os.environ.get("PROOFPATCH_MODEL", "")
-            key = os.environ.get("PROOFPATCH_API_KEY", "")
+            config = settings(args.env_file)
+            base = config["PROOFPATCH_BASE_URL"]
+            model = config["PROOFPATCH_MODEL"]
+            key = config["PROOFPATCH_API_KEY"]
             if not base or not model:
                 raise ValueError("Set PROOFPATCH_BASE_URL and PROOFPATCH_MODEL; set PROOFPATCH_API_KEY if required by your endpoint")
             provider = HTTPProvider(base, model, key)

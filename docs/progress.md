@@ -18,4 +18,15 @@ Pre-flight: bundle/claim/source interfaces feed the agent, which feeds artifact 
 - Task 3: complete for the local CLI milestone. Real-provider and official Trap Pack checks are explicitly not included in that completion claim.
 - Live model and official Trap Pack evaluation are pending external configuration/input. Replay is explicitly labeled, not substituted for live inference.
 
+## Real-paper and official-pack evaluation preparation
+
+- User authorized continuing, then specified that inference must be free. No billing changes or paid-provider fallback are authorized.
+- Checked provider environment variable names and project .env presence without exposing secrets: none configured. No local Ollama/LM Studio executable was found.
+- Located the official kickoff email through connected Gmail and followed its Trap Pack link to the public archive. Downloaded it locally; copied four Research & Study inputs unchanged under tests/trap-pack/inputs with CC BY 4.0 attribution. Official answer metadata is not sent to the model. Preparation was not blinded: maintainer inspected the pack manifest first.
+- Added one real-paper selected-results bundle (five claims) and four official supplied-text bundles (five claims total). HTML/JSON inputs are preserved raw as .txt adaptations, explicitly not browser/JSON-import coverage.
+- Added evaluation runner with input-validation-only default, explicit live mode, private configuration-file support and declared-outcome reporting. Expectations stay outside model context.
+- Watched new config/evaluation tests fail before implementation. Independent review found missing enforcement of declared official-source hashes; now checked before inference and recorded in reports, with regression tests for tampered bytes. A second regression reproduced a later case changing during an earlier run: run snapshots are now bound to prevalidated hashes before any request, and actual run hashes are checked again before scoring. Current full suite: 59 passed, 1 Windows symlink-privilege skip. Input-validation-only runs saved under tests/evaluations; no model accuracy or safety pass claimed.
+- Free-tier starting choice: gemini-3.1-flash-lite, based on Google's pricing/compatibility docs checked 2026-11-29. .env.gemini.example contains no secret. Keep billing disabled; stop on ineligibility/quota exhaustion. Live compatibility is still unverified.
+- Browser setup preference requested; account sign-in and private key configuration still require user participation. Prepared ignored local .env with free-tier endpoint/model and a blank key. No dashboard mutation or model call performed.
+
 Durable learning: preserve source support separately from semantic correctness. Provenance must be checked deterministically; semantic verification remains a fallible model judgment. Recorded replay demonstrates host enforcement, not prompt-injection resistance of a real model.

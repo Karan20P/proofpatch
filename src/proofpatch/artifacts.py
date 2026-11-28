@@ -14,6 +14,10 @@ from .models import Bundle
 from .provider import Provider
 
 
+class InputChangedError(ValueError):
+    pass
+
+
 def fingerprints(bundle: Bundle) -> dict[str, str | None]:
     digest = lambda raw: hashlib.sha256(raw).hexdigest()
     return {"draft.md": digest(bundle.draft_bytes), "sources.json": digest(bundle.manifest_bytes),
@@ -92,8 +96,15 @@ def _save_reports(directory: Path, bundle: Bundle, state: RunState, mode: str, m
     _write(directory, "run.json", _json(summary))
 
 
-async def run(bundle_path: Path, output_root: Path, provider: Provider, *, mode: str = "live", limits: Limits | None = None, monitor=None) -> Path:
-    bundle = load_bundle(bundle_path)
+async def run(bundle_path: Path, output_root: Path, provider: Provider, *, mode: str = "live", limits: Limits | None = None, monitor=None, expected_hashes: dict | None = None) -> Path:
+    try:
+        bundle = load_bundle(bundle_path)
+    except (ValueError, OSError):
+        if expected_hashes is not None:
+            raise InputChangedError("Evaluation inputs became invalid after preflight; no inference started") from None
+        raise
+    if expected_hashes is not None and fingerprints(bundle) != expected_hashes:
+        raise InputChangedError("Evaluation inputs changed after preflight; no inference started")
     inventory(bundle)  # Validate coverage before creating artifacts or making requests.
     output_root = output_root.resolve()
     if output_root.is_relative_to(bundle.root):

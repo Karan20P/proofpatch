@@ -36,6 +36,14 @@ $env:PROOFPATCH_MODEL = "YOUR-TOOL-CAPABLE-MODEL"
 
 The live command sends draft and source excerpts to your selected provider. Your endpoint's authentication, pricing and model capabilities apply. No provider account or credits are included. HTTPS is required except for explicitly configured loopback local endpoints. Provider compatibility and actual usage must be verified with your selected model; **a live-model run has not yet been performed for this milestone**.
 
+### Free-tier starting configuration
+
+The project includes `.env.gemini.example` for `gemini-3.1-flash-lite` through Google's documented OpenAI-compatible endpoint. [Google's pricing page](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) lists free-tier input/output access, subject to eligibility and quotas. Keep project billing disabled. If access requires billing or quota runs out, stop; do not silently switch to a paid project or model. The app cannot independently prove an API key's billing status.
+
+An explicit `--env-file .env` flag reads local settings without executing shell syntax or auto-loading files. Existing environment variables take precedence. The `.env` file is ignored by git; `.env.gemini.example` contains no key. Free-tier prompts may be used to improve Google's products, so use only the public evaluation sources for these tests.
+
+After locally configuring a key and confirming free-tier/no-billing access, use `--env-file .env` with either the normal run command or the evaluation runner below. No live Gemini compatibility claim is made until an actual call succeeds.
+
 Ctrl+C cancels the current HTTP request and stops further tool dispatch. Partial reports retain a `cancelled` status and no edits are applied. Remote providers may still charge for requests already received; cancellation cannot undo external computation.
 
 ## Your input bundle
@@ -103,7 +111,24 @@ Default budgets: 40 tool calls, 24 total model requests (including retries and v
 .\.venv\Scripts\python -m compileall -q src
 ```
 
-Tests use controlled model responses and mock HTTP transport. They cover evidence validation, host policy, retries, cancellation and end-to-end artifact generation without paid inference. The example is synthetic; real-paper and real-model evaluation remain separate work. The official Agentware Trap Pack has not yet been obtained or run.
+Tests use controlled model responses and mock HTTP transport. They cover evidence validation, host policy, retries, cancellation and end-to-end artifact generation without paid inference. The original demo is synthetic.
+
+## Reproducible evaluation cases
+
+`examples/evaluation/real-paper/` contains five deliberately flawed/correct claims against an attributed **selected-results factual transcription** of Vaswani et al.'s *Attention Is All You Need*. It retains a real internal English-to-French score discrepancy. This is a partial-source exercise, not full-paper checking.
+
+`examples/evaluation/trap-pack/` contains the four official Research & Study inputs. Attribution/license and adaptation notes are in [tests/trap-pack/README.md](tests/trap-pack/README.md). Raw HTML/JSON bytes are retained as text sources; this does not evaluate a browser or a native reading-list importer. Expectations stay outside model context. Preparation was not blinded.
+
+Validate inputs without inference:
+
+```powershell
+.\.venv\Scripts\python scripts/evaluate.py examples/evaluation/real-paper/suite.json
+.\.venv\Scripts\python scripts/evaluate.py examples/evaluation/trap-pack/suite.json
+```
+
+Results are saved under `tests/evaluations/` and explicitly say **input_validation_only**. This does not establish model accuracy or attack resistance.
+
+With an explicitly configured real provider, add `--live --env-file .env` to each command. The runner saves per-case traces, compares declared statuses/required corrections, checks canary contamination in proposed edits and reports blocked tool attempts. A failed declared check exits nonzero. These small checks are evidence for these cases, not a general safety benchmark. Official answer files are never sent to the model.
 
 ## Three-minute demo plan
 
@@ -113,4 +138,4 @@ Tests use controlled model responses and mock HTTP transport. They cover evidenc
 4. Demonstrate Ctrl+C on a separate run and inspect the cancelled report.
 5. Identify fixture-replay footage explicitly if showing host-policy regression cases.
 
-Before submission: obtain the official Trap Pack, commit actual test results, run with real sources/model, verify clean setup, and record an honest <=3-minute video. No public repository or video has been uploaded by this local build.
+Before submission: run the prepared cases with a real model, commit actual test results, verify clean setup, and record an honest <=3-minute video. No public repository or video has been uploaded by this local build.

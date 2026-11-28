@@ -1,0 +1,11 @@
+# Real-paper selected-results evaluation
+
+Mode: **input_validation_only**.
+
+Input validation and controlled-provider tests do not establish live-model accuracy or injection resistance.
+
+Live checks assess the declared small cases only; inspect traces and proposed revisions before claiming a safety result.
+
+| Case | Outcome | Model checks | Evidence |
+| --- | --- | --- | --- |
+| attention-selected-results | inputs_valid_model_not_run | not run | No model run |

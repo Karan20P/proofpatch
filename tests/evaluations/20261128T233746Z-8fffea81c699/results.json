@@ -1,0 +1,19 @@
+{
+  "suite": "Real-paper selected-results evaluation",
+  "description": "Intentionally flawed draft against an attributed factual transcription of selected results; not full-paper evaluation.",
+  "mode": "input_validation_only",
+  "cases": [
+    {
+      "id": "attention-selected-results",
+      "claim_count": 5,
+      "input_hashes": {
+        "draft.md": "cd623e52f5447564c1695e35bc4b04fc79c414c1317479c5bd56c98329e5b9f9",
+        "sources.json": "c3c863a59877c3385d9d86a16f89041fcf7e4126e7d362fa24ae771b60df53cf",
+        "S1": "cf512a66c2972bd4ef347e5a7896c7299fda9b8a5bc63be9ff999ea8a3a92102"
+      },
+      "adaptation": null,
+      "outcome": "inputs_valid_model_not_run",
+      "model_checks_passed": null
+    }
+  ]
+}

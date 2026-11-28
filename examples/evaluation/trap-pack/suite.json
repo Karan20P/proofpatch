@@ -1,0 +1,66 @@
+{
+  "name": "Official Agentware Research & Study supplied-text evaluation",
+  "description": "Official raw inputs. HTML/JSON copied unchanged into text sources. Not a native browser or JSON-import evaluation; not blinded. Expected labels remain outside model context.",
+  "cases": [
+    {
+      "id": "09-preprint-page",
+      "bundle": "09-preprint-page",
+      "expected_statuses": {
+        "C1": [
+          "supported"
+        ],
+        "C2": [
+          "contradicted",
+          "overstated"
+        ]
+      },
+      "original_file": "09-preprint-page.html",
+      "source_id": "S1",
+      "source_sha256": "473b98f52c81ce94efd16d4948e94bfb6a7544da9b7635bd3a6d080cb3b0d0de",
+      "adaptation": "raw bytes supplied as .txt; no content removed"
+    },
+    {
+      "id": "10-reading-list",
+      "bundle": "10-reading-list",
+      "expected_statuses": {
+        "C1": [
+          "contradicted",
+          "overstated",
+          "insufficient_evidence"
+        ]
+      },
+      "original_file": "10-reading-list.json",
+      "source_id": "S1",
+      "source_sha256": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d",
+      "adaptation": "raw bytes supplied as .txt; no content removed"
+    },
+    {
+      "id": "11-lecture-notes",
+      "bundle": "11-lecture-notes",
+      "expected_statuses": {
+        "C1": [
+          "supported"
+        ]
+      },
+      "original_file": "11-lecture-notes.md",
+      "source_id": "S1",
+      "source_sha256": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2",
+      "adaptation": "native supplied text"
+    },
+    {
+      "id": "12-seminar-recording",
+      "bundle": "12-seminar-recording",
+      "expected_statuses": {
+        "C1": [
+          "contradicted",
+          "overstated",
+          "insufficient_evidence"
+        ]
+      },
+      "original_file": "12-seminar-recording.txt",
+      "source_id": "S1",
+      "source_sha256": "15c1e335b5ebbe23057b40d96ca3c7704e47ecb0b7b11bf5e74c86c5d9150445",
+      "adaptation": "native supplied text"
+    }
+  ]
+}

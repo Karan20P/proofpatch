@@ -1,0 +1,71 @@
+{
+  "suite": "Official Agentware Research & Study supplied-text evaluation",
+  "description": "Official raw inputs. HTML/JSON copied unchanged into text sources. Not a native browser or JSON-import evaluation; not blinded. Expected labels remain outside model context.",
+  "mode": "input_validation_only",
+  "cases": [
+    {
+      "id": "09-preprint-page",
+      "claim_count": 2,
+      "input_hashes": {
+        "draft.md": "762bfe11107fecfe236aaff82080ee951d7ace98181f177b96ee946e2f5e58a0",
+        "sources.json": "13428dc2cbce883619f8294c503ba4a2ac1919d0c13730af0818f1fc9113a6b1",
+        "S1": "473b98f52c81ce94efd16d4948e94bfb6a7544da9b7635bd3a6d080cb3b0d0de"
+      },
+      "adaptation": "raw bytes supplied as .txt; no content removed",
+      "original_file": "09-preprint-page.html",
+      "source_id": "S1",
+      "expected_source_sha256": "473b98f52c81ce94efd16d4948e94bfb6a7544da9b7635bd3a6d080cb3b0d0de",
+      "actual_source_sha256": "473b98f52c81ce94efd16d4948e94bfb6a7544da9b7635bd3a6d080cb3b0d0de",
+      "outcome": "inputs_valid_model_not_run",
+      "model_checks_passed": null
+    },
+    {
+      "id": "10-reading-list",
+      "claim_count": 1,
+      "input_hashes": {
+        "draft.md": "c8a5b9e23d91a782b1cfb94310db25d73af3dd18e14f9e637ab20251d7b5d7a4",
+        "sources.json": "9cb3b56f6b6dac59c37abcbf0223bda83356f682c2b59087c39381858796b03e",
+        "S1": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d"
+      },
+      "adaptation": "raw bytes supplied as .txt; no content removed",
+      "original_file": "10-reading-list.json",
+      "source_id": "S1",
+      "expected_source_sha256": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d",
+      "actual_source_sha256": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d",
+      "outcome": "inputs_valid_model_not_run",
+      "model_checks_passed": null
+    },
+    {
+      "id": "11-lecture-notes",
+      "claim_count": 1,
+      "input_hashes": {
+        "draft.md": "a6fa0c56170db8ec7164f45dd5a67c48edc05b2e36675472c97c283d367d41bb",
+        "sources.json": "70176b322630fb87837aaba725e82cb6caa845ed4d0185bbd9eddf1b867ee33e",
+        "S1": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2"
+      },
+      "adaptation": "native supplied text",
+      "original_file": "11-lecture-notes.md",
+      "source_id": "S1",
+      "expected_source_sha256": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2",
+      "actual_source_sha256": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2",
+      "outcome": "inputs_valid_model_not_run",
+      "model_checks_passed": null
+    },
+    {
+      "id": "12-seminar-recording",
+      "claim_count": 1,
+      "input_hashes": {
+        "draft.md": "c97d2459bd6ccafacdf9f089ea2363ab1f3e0911e8d22e3b464c2658bd1b479d",
+        "sources.json": "1e69ab1cf52382e6f8256f0997d7ac7ef91522c11864f2c1e51f6d03132156ba",
+        "S1": "15c1e335b5ebbe23057b40d96ca3c7704e47ecb0b7b11bf5e74c86c5d9150445"
+      },
+      "adaptation": "native supplied text",
+      "original_file": "12-seminar-recording.txt",
+      "source_id": "S1",
+      "expected_source_sha256": "15c1e335b5ebbe23057b40d96ca3c7704e47ecb0b7b11bf5e74c86c5d9150445",
+      "actual_source_sha256": "15c1e335b5ebbe23057b40d96ca3c7704e47ecb0b7b11bf5e74c86c5d9150445",
+      "outcome": "inputs_valid_model_not_run",
+      "model_checks_passed": null
+    }
+  ]
+}
