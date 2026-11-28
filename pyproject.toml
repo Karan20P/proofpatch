@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofpatch"
+version = "0.1.0"
+description = "Evidence-backed proposed revisions for research drafts"
+requires-python = ">=3.11"
+dependencies = ["httpx==0.28.1", "pydantic==2.11.7"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5"]
+
+[project.scripts]
+proofpatch = "proofpatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

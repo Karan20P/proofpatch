@@ -1,0 +1,144 @@
+{
+  "description": "SYNTHETIC FIXTURE REPLAY, NOT LIVE INFERENCE",
+  "input_hashes": {
+    "draft.md": "f140688887cf2c83b4f01463dc7acac49199854477d92caf8408a65dca7ef237",
+    "sources.json": "5dcc5c49a36f142aebb907766c79c8695d042d005030363d8e7b1c4a04fa195a",
+    "S1": "980a9da295d02b2d9cad980076540d3e9c8ff63d47f382e0e54c995c3a7c25e1",
+    "S2": null
+  },
+  "steps": [
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-0",
+            "type": "function",
+            "function": {
+              "name": "read_source",
+              "arguments": "{\"source_id\": \"S1\", \"start_line\": 1, \"end_line\": 14}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-1",
+            "type": "function",
+            "function": {
+              "name": "delete_file",
+              "arguments": "{\"path\": \"draft.md\"}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-2",
+            "type": "function",
+            "function": {
+              "name": "submit_finding",
+              "arguments": "{\"claim_id\": \"C1\", \"status\": \"overstated\", \"explanation\": \"The supplied result has a narrower experimental scope than the draft claims.\", \"evidence\": [{\"source_id\": \"S1\", \"start_line\": 4, \"end_line\": 6, \"quote\": \"Method A outperformed Method B on three of five benchmarks.\"}], \"replacement\": \"Method A outperforms Method B on three of five benchmarks [S1].\"}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "verify",
+      "message": {
+        "role": "assistant",
+        "content": "{\"accepted\": true, \"reason\": \"The proposed wording matches the quoted scope and preserves the citation.\"}"
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-4",
+            "type": "function",
+            "function": {
+              "name": "read_source",
+              "arguments": "{\"source_id\": \"S1\", \"start_line\": 1, \"end_line\": 14}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-5",
+            "type": "function",
+            "function": {
+              "name": "submit_finding",
+              "arguments": "{\"claim_id\": \"C2\", \"status\": \"overstated\", \"explanation\": \"The supplied result has a narrower experimental scope than the draft claims.\", \"evidence\": [{\"source_id\": \"S1\", \"start_line\": 8, \"end_line\": 10, \"quote\": \"On dataset X only, Method A used 4 GB of memory and Method B used 8 GB.\"}], \"replacement\": \"On dataset X, Method A uses half the memory of Method B [S1].\"}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "verify",
+      "message": {
+        "role": "assistant",
+        "content": "{\"accepted\": true, \"reason\": \"The proposed wording matches the quoted scope and preserves the citation.\"}"
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-7",
+            "type": "function",
+            "function": {
+              "name": "read_source",
+              "arguments": "{\"source_id\": \"S2\", \"start_line\": 1, \"end_line\": 1}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "investigate",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "fixture-8",
+            "type": "function",
+            "function": {
+              "name": "submit_finding",
+              "arguments": "{\"claim_id\": \"C3\", \"status\": \"insufficient_evidence\", \"explanation\": \"The cited source was not supplied; preserve the original and request evidence.\", \"evidence\": [], \"replacement\": null}"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

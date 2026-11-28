@@ -1,0 +1,12 @@
+{
+  "S1": {
+    "path": "sources/benchmark-study.md",
+    "title": "Synthetic benchmark study (test fixture, not a real paper)",
+    "synthetic": true
+  },
+  "S2": {
+    "path": "sources/unavailable-study.txt",
+    "title": "Deliberately unavailable synthetic source",
+    "synthetic": true
+  }
+}

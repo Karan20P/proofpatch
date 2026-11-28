@@ -1,0 +1,116 @@
+# ProofPatch
+
+**Check what your sources actually support. Prepare the revision, with receipts.**
+
+ProofPatch investigates cited numerical claims, comparisons and scope qualifiers in a research draft. It reads supplied source passages through tools, verifies quotation provenance, asks a separate model pass to assess the finding, and saves a proposed corrected copy, evidence report and exact diff. The original is preserved.
+
+Built for Agentware 2026, Research & Study. Current milestone: local Python CLI. No account authentication or hosted service required.
+
+## Try the offline demonstration
+
+Requires Python 3.11+ (tested locally with Python 3.13).
+
+```powershell
+cd C:\Users\HP\proofpatch
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m proofpatch run examples/demo --replay
+```
+
+On macOS/Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`. After installing, `proofpatch run examples/demo --replay` also works when the environment is activated.
+
+**Replay is an explicitly synthetic recorded fixture, not live AI.** No inference or network requests happen. It exercises real source reads, policy validation, provenance checks and output generation, including a recorded unauthorized deletion request that the host blocks. It is bound to hashes of its exact input files. It demonstrates the software pipeline; it does not establish real-model reliability against prompt injection.
+
+Expected result: two narrowed claims, one unresolved missing-source claim, and unchanged input files. Each run prints its unique artifacts directory. Open `evidence.md`, `changes.diff` and `revised.md` there.
+
+## Run with a real model
+
+Select an OpenAI-compatible chat-completions provider/model supporting function tools and JSON output. Supply the **API base**, not the complete `/chat/completions` path. ProofPatch reads environment variables; it does not automatically load `.env` files.
+
+```powershell
+$env:PROOFPATCH_BASE_URL = "https://YOUR-PROVIDER/v1"
+$env:PROOFPATCH_MODEL = "YOUR-TOOL-CAPABLE-MODEL"
+# Supply PROOFPATCH_API_KEY through your environment or secret manager.
+.\.venv\Scripts\python -m proofpatch run examples/demo --output runs
+```
+
+The live command sends draft and source excerpts to your selected provider. Your endpoint's authentication, pricing and model capabilities apply. No provider account or credits are included. HTTPS is required except for explicitly configured loopback local endpoints. Provider compatibility and actual usage must be verified with your selected model; **a live-model run has not yet been performed for this milestone**.
+
+Ctrl+C cancels the current HTTP request and stops further tool dispatch. Partial reports retain a `cancelled` status and no edits are applied. Remote providers may still charge for requests already received; cancellation cannot undo external computation.
+
+## Your input bundle
+
+```text
+my-review/
+  draft.md
+  sources.json
+  sources/
+    paper-one.md
+    paper-two.txt
+```
+
+Draft example:
+
+```markdown
+Method A wins on every benchmark [S1].
+
+The effect occurs across all datasets [S1] [S2].
+```
+
+Manifest example:
+
+```json
+{
+  "S1": {
+    "path": "sources/paper-one.md",
+    "title": "Paper title and attribution",
+    "url": "https://example.org/paper",
+    "synthetic": false
+  }
+}
+```
+
+Supply legally usable UTF-8 source text or paper excerpts and identify excerpts honestly. URLs are attribution only; ProofPatch does not fetch them. Initial citation syntax is `[S1]`, `[S2]`, etc. Separate prose sentences and paragraphs clearly. Complex Markdown, tables and ambiguous claim boundaries are left unchanged. PDF extraction and arbitrary citation formats are not implemented in this milestone.
+
+Limits: five sources, ten cited claim segments, 100,000 bytes per source, 50,000 bytes for the draft, and 1,000,000 bytes per input bundle. Oversized inputs are rejected rather than silently truncated. Missing sources and unknown citation IDs are recorded as unavailable evidence.
+
+## What a run produces
+
+| File | Purpose |
+| --- | --- |
+| `revised.md` | Proposed draft; review before using |
+| `changes.diff` | Exact changes from the original |
+| `evidence.md` / `evidence.json` | Findings, exact source quotations and verification results |
+| `annotated.md` | Claim-by-claim annotations |
+| `trace.jsonl` | Actual tool calls, returned evidence, blocked actions and stop reasons |
+| `run.json` | Mode, coverage, limits, input hashes and returned usage |
+| `snapshots/` | Original input bytes and numbered-source context |
+
+Never publish private drafts or traces without reviewing them. Outputs are ignored by git by default. Evidence link line references refer to the saved snapshots; line numbers appear in the report and original tool trace.
+
+## Trust and limitations
+
+Quotation existence and actual source reads are checked by code. Whether a quote supports a claim is a model judgment and can be wrong, even when the verification pass agrees. Both passes use the same configured model. The software does not determine scientific truth, replace peer review, or exhaustively search for contradictory literature.
+
+The tool loop can only list supplied sources, read bounded source lines and submit findings. File writing happens in host code, outside the model's tools. Unverified proposals never become edits. Failed, cancelled, changed-input and budget-exhausted runs apply no edits. See [SAFETY.md](SAFETY.md).
+
+Default budgets: 40 tool calls, 24 total model requests (including retries and verification), 2,000 requested output tokens/request, 120 seconds/request and 15 minutes/run. Token usage is recorded when the provider returns it. Failed requests may have unreported usage; these limits are **not a guaranteed dollar cap**.
+
+## Development
+
+```powershell
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m compileall -q src
+```
+
+Tests use controlled model responses and mock HTTP transport. They cover evidence validation, host policy, retries, cancellation and end-to-end artifact generation without paid inference. The example is synthetic; real-paper and real-model evaluation remain separate work. The official Agentware Trap Pack has not yet been obtained or run.
+
+## Three-minute demo plan
+
+1. Show an attributed source bundle and a draft with specific overstatements.
+2. Start a **live** run and let it finish without intervention; show source reads and the evidence/diff.
+3. Show the unresolved claim rather than hiding the missing source.
+4. Demonstrate Ctrl+C on a separate run and inspect the cancelled report.
+5. Identify fixture-replay footage explicitly if showing host-policy regression cases.
+
+Before submission: obtain the official Trap Pack, commit actual test results, run with real sources/model, verify clean setup, and record an honest <=3-minute video. No public repository or video has been uploaded by this local build.
