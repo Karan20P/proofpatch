@@ -173,7 +173,12 @@ async def _investigate_claim(claim: Claim, source_tools: SourceTools, provider: 
             if not isinstance(function.get("name"), str) or not isinstance(function.get("arguments"), str):
                 malformed = True
                 break
-            normalized_calls.append({"id": call["id"], "type": "function", "function": {"name": function["name"], "arguments": function["arguments"]}})
+            normalized = {"id": call["id"], "type": "function", "function": {"name": function["name"], "arguments": function["arguments"]}}
+            # Some providers (Gemini 3) require their opaque per-call signature to be echoed back.
+            # It is model metadata, not untrusted content, and is only sent to the same provider.
+            if isinstance(call.get("extra_content"), dict):
+                normalized["extra_content"] = call["extra_content"]
+            normalized_calls.append(normalized)
         if malformed:
             errors += 1
             state.emit("validation_error", claim_id=claim.id, message="Malformed tool call envelope")

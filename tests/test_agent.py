@@ -145,6 +145,16 @@ def test_verifier_receives_full_authoritative_lines_and_context(bundle_dir):
     assert results[0].replacement is None
 
 
+def test_provider_tool_call_signature_is_echoed_back(bundle_dir):
+    signed = call("read_source", {"source_id": "S1", "start_line": 1, "end_line": 3})
+    signed["extra_content"] = {"google": {"thought_signature": "opaque-signature"}}
+    provider = Scripted([reply(signed), *sequence()])
+    asyncio.run(investigate(load_bundle(bundle_dir), provider, RunState()))
+    follow_up_messages = provider.requests[1][0]
+    assistant = next(m for m in follow_up_messages if m.get("role") == "assistant")
+    assert assistant["tool_calls"][0]["extra_content"] == {"google": {"thought_signature": "opaque-signature"}}
+
+
 def test_malformed_tool_envelope_gets_one_repair(bundle_dir):
     provider = Scripted([reply({"bad": "envelope"}), *sequence()])
     results = asyncio.run(investigate(load_bundle(bundle_dir), provider, RunState()))

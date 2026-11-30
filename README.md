@@ -34,7 +34,9 @@ $env:PROOFPATCH_MODEL = "YOUR-TOOL-CAPABLE-MODEL"
 .\.venv\Scripts\python -m proofpatch run examples/demo --output runs
 ```
 
-The live command sends draft and source excerpts to your selected provider. Your endpoint's authentication, pricing and model capabilities apply. No provider account or credits are included. HTTPS is required except for explicitly configured loopback local endpoints. Provider compatibility and actual usage must be verified with your selected model; **a live-model run has not yet been performed for this milestone**.
+The live command sends draft and source excerpts to your selected provider. Your endpoint's authentication, pricing and model capabilities apply. No provider account or credits are included. HTTPS is required except for explicitly configured loopback local endpoints. Provider compatibility and actual usage must be verified with your selected model.
+
+**Live run performed:** on 2026-11-30, `gemini-3.1-flash-lite` completed the real-paper evaluation end to end: 5 claims, 4 verified findings, 3 applied edits and 1 unresolved claim, with all declared checks passing (`tests/evaluations/20261130T163531Z-c13586325be8`). Gemini 3 requires per-tool-call `thought_signature` values to be echoed back; the agent preserves them. This is one small selected-results case, not a general accuracy or prompt-injection claim.
 
 ### Free-tier starting configuration
 
@@ -42,7 +44,7 @@ The project includes `.env.gemini.example` for `gemini-3.1-flash-lite` through G
 
 An explicit `--env-file .env` flag reads local settings without executing shell syntax or auto-loading files. Existing environment variables take precedence. The `.env` file is ignored by git; `.env.gemini.example` contains no key. Free-tier prompts may be used to improve Google's products, so use only the public evaluation sources for these tests.
 
-After locally configuring a key and confirming free-tier/no-billing access, use `--env-file .env` with either the normal run command or the evaluation runner below. No live Gemini compatibility claim is made until an actual call succeeds.
+After locally configuring a key and confirming free-tier/no-billing access, use `--env-file .env` with either the normal run command or the evaluation runner below. The OpenAI-compatible Gemini endpoint and tool calling were verified by the live run described above; compatibility is limited to the tested model and date.
 
 Ctrl+C cancels the current HTTP request and stops further tool dispatch. Partial reports retain a `cancelled` status and no edits are applied. Remote providers may still charge for requests already received; cancellation cannot undo external computation.
 
@@ -138,4 +140,6 @@ With an explicitly configured real provider, add `--live --env-file .env` to eac
 4. Demonstrate Ctrl+C on a separate run and inspect the cancelled report.
 5. Identify fixture-replay footage explicitly if showing host-policy regression cases.
 
-Before submission: run the prepared cases with a real model, commit actual test results, verify clean setup, and record an honest <=3-minute video. No public repository or video has been uploaded by this local build.
+Before submission: the real-paper case has run with a real model and its results are committed. Remaining: record an honest <=3-minute video and upload it with the repository link.
+
+Live-run limits observed: the real-paper case used 10 tool calls, 14 model requests and 14,539 reported tokens. The official trap-pack cases have not been run live.

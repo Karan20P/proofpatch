@@ -29,4 +29,7 @@ Pre-flight: bundle/claim/source interfaces feed the agent, which feeds artifact 
 - Free-tier starting choice: gemini-3.1-flash-lite, based on Google's pricing/compatibility docs checked 2026-11-29. .env.gemini.example contains no secret. Keep billing disabled; stop on ineligibility/quota exhaustion. Live compatibility is still unverified.
 - Browser setup preference requested; account sign-in and private key configuration still require user participation. Prepared ignored local .env with free-tier endpoint/model and a blank key. No dashboard mutation or model call performed.
 
+- 2026-11-30: Real-model configuration completed. First live call exposed an HTTP 400 on the second turn: Gemini 3 function calls require the opaque `extra_content.google.thought_signature` to be echoed back. Added a failing regression test, preserved per-call provider metadata in the normalized assistant message, and re-ran the suite (60 passed, 1 skip).
+- 2026-11-30: Live `gemini-3.1-flash-lite` real-paper evaluation completed: 5 claims, C1-C4 verified, C5 unresolved, 3 edits, 10 tool calls, 14 model requests, 14,539 reported tokens; all declared checks passed. Results: tests/evaluations/20261130T163531Z-c13586325be8. Official trap-pack cases remain unrun live.
+
 Durable learning: preserve source support separately from semantic correctness. Provenance must be checked deterministically; semantic verification remains a fallible model judgment. Recorded replay demonstrates host enforcement, not prompt-injection resistance of a real model.
